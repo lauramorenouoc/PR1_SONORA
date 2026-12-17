@@ -1,0 +1,524 @@
+
+/*Colores que forman toda la identidad visual*/
+:root {
+  --fondo: #090B12;
+  --superficie: #111522;
+  --superficie-clara: #191F30;
+  --violeta: #713BFF;
+  --cian: #00D9FF;
+  --lavanda: #B7A0FF;
+  --blanco: #F5F5FA;
+  --texto-secundario: #85899B;
+}
+
+/*Configuración general de las cajas de los elementos*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*Estilos generales de la aplicación*/
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--blanco);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/*Estructura y distribución del contenedor principal*/
+.contenedor-app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  background: var(--fondo);
+}
+
+/*Distribución de los elementos del header*/
+.cabecera-app {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/*Organización del nombre y el eslogan de Sonora*/
+.marca {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/*Estilo del nombre de la aplicación*/
+.nombre-marca {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+/*Estilo del eslogan*/
+.eslogan-marca {
+  color: var(--cian);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/*Aspecto del botón de configuración*/
+.boton-configuracion {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #292F40;
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--blanco);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/*Estructura principal del espacio de visualización*/
+.seccion-visualizacion {
+  min-height: 390px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #252B3C;
+  border-radius: 22px;
+  background: radial-gradient(circle at center, #19152F 0%, var(--superficie) 65%);
+  overflow: hidden;
+}
+
+/*Distribución de la información superior de la visualización*/
+.informacion-visualizacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/*Es el estilo común de las etiquetas de los apartados*/
+.etiqueta-seccion {
+  color: var(--texto-secundario);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/*Estado de conexión de la aplicación*/
+.estado-conexion {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cian);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/*Indicador circular del estado de conexión*/
+.punto-estado {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cian);
+  box-shadow: 0 0 10px var(--cian);
+}
+
+/*Espacio para dibujar las visualizaciones generativas*/
+#contenedor-visualizador {
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*Se ajusta el lienzo de p5.js al ancho*/
+#contenedor-visualizador canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/*Distribución de la información sobre el sonido*/
+.informacion-sonido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto-secundario);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/*Color destacado para el nivel de energía del sonido*/
+#nivel-sonido {
+  color: var(--lavanda);
+}
+
+/*Organización de la sección de selección de modos*/
+.seccion-modos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/*Distribución de los tres botones de selección de modo*/
+.selector-modos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/*Estilo común de los botones de los modos visuales*/
+.boton-modo {
+  padding: 13px 8px;
+  border: 1px solid #292F40;
+  border-radius: 12px;
+  background: var(--superficie);
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/*Resaltado de los elementos seleccionados*/
+.boton-modo.activo {
+  border-color: var(--violeta);
+  background: rgba(113, 59, 255, 0.16);
+  color: var(--blanco);
+  box-shadow: 0 0 14px rgba(113, 59, 255, 0.15);
+}
+
+/*Organización de los controles de selección y reproducción de audio*/
+.seccion-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/*Distribución del título y el estado del reproductor*/
+.encabezado-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/*Info sobre el tipo de entrada de audio*/
+.estado-entrada {
+  color: var(--texto-secundario);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/*Estilo del botón que permite seleccionar archivos de audio*/
+.boton-seleccion-audio {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--cian);
+  border-radius: 14px;
+  background: rgba(0, 217, 255, 0.10);
+  color: var(--cian);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/*Cambio de fondo del botón al pasar el cursor*/
+.boton-seleccion-audio:hover {
+  background: rgba(0, 217, 255, 0.20);
+}
+
+/*Estilo del icono musical del selector de audio*/
+.icono-musical {
+  color: var(--cian);
+  font-size: 20px;
+}
+
+/*Espacio destinado a mostrar el nombre de la pista seleccionada*/
+.informacion-pista {
+  min-width: 0;
+  padding: 5px 2px;
+  color: var(--blanco);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+/*Distribución de los botones de reproducción y pausa*/
+.controles-reproductor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/*Estilo común de los botones del reproductor*/
+.boton-reproductor {
+  min-height: 44px;
+  border: 1px solid #292F40;
+  border-radius: 12px;
+  background: var(--superficie-clara);
+  color: var(--blanco);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/*Resaltado de los botones cuando están disponibles y reciben el cursor*/
+.boton-reproductor:not(:disabled):hover {
+  border-color: var(--cian);
+  color: var(--cian);
+}
+
+/*Aspecto de los botones cuando están desactivados*/
+.boton-reproductor:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/*Distribución de la barra de progreso y los indicadores de tiempo*/
+.contenedor-progreso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto-secundario);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+/*Estilo de la barra del progreso de reproducción*/
+#barra-progreso {
+  width: 100%;
+  height: 4px;
+  accent-color: var(--cian);
+  cursor: pointer;
+}
+
+/*Distribución y estilo de la información del pie de la aplicación*/
+.pie-app {
+  margin-top: auto;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #252B3C;
+  color: var(--texto-secundario);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/*Responsive*/
+@media (max-width: 360px) {
+  .contenedor-app {
+    padding: 22px 16px 16px;
+    gap: 22px;
+  }
+
+  .seccion-visualizacion {
+    min-height: 350px;
+  }
+
+  #contenedor-visualizador {
+    min-height: 240px;
+  }
+
+  .nombre-marca {
+    font-size: 22px;
+  }
+
+  .informacion-sonido {
+    font-size: 8px;
+  }
+}
+
+/*Distribución de los botones de la paleta de colores*/
+.selector-paletas {
+  display: flex;
+  gap: 12px;
+}
+
+/*Estilo común de los botones de selección de paleta*/
+.boton-paleta {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding: 11px 22px;
+  border: 1px solid rgba(183, 160, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #a9a5b8;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/*Cambio de aspecto de los botones de paleta al hacer hover*/
+.boton-paleta:hover {
+  color: #ffffff;
+  border-color: rgba(183, 160, 255, 0.7);
+}
+
+/*Estilo del botón ELECTRIC cuando está seleccionado*/
+.boton-paleta[data-palette="ELECTRIC"].activo {
+  color: #ffffff;
+  border-color: #713bff;
+  background: rgba(113, 59, 255, 0.15);
+  box-shadow: 0 0 15px rgba(113, 59, 255, 0.25);
+}
+
+/*Estilo del botón SOLAR cuando está seleccionado*/
+.boton-paleta[data-palette="SOLAR"].activo {
+  color: #ffffff;
+  border-color: #ffad42;
+  background: rgba(255, 173, 66, 0.13);
+  box-shadow: 0 0 15px rgba(255, 173, 66, 0.25);
+}
+
+/*responsive horizontal*/
+@media (orientation: landscape) and (min-width: 600px) {
+
+  /*Distribución de la aplicación en dos columnas*/
+  .contenedor-app {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      "cabecera modos"
+      "visual paletas"
+      "visual controles"
+      "pie pie";
+    align-content: start;
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  /*Ubicación del header en la primera columna*/
+  .cabecera-app {
+    grid-area: cabecera;
+  }
+
+  /*Ubicación y dimensiones del espacio de visualización*/
+  .seccion-visualizacion {
+    grid-area: visual;
+    min-height: 340px;
+    height: 100%;
+    padding: 14px;
+  }
+
+  /*Aprovechamiento del espacio disponible para el lienzo*/
+  #contenedor-visualizador {
+    min-height: 0;
+    flex: 1;
+  }
+
+  /*Ubicación de los modos visuales en la columna derecha*/
+  .seccion-modos {
+    grid-area: modos;
+    gap: 8px;
+  }
+
+  /*Reducción del espacio interior de los botones de modo*/
+  .boton-modo {
+    padding: 10px 6px;
+  }
+
+  /*Distribución vertical de la sección de paletas*/
+  .seccion-paletas {
+    grid-area: paletas;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /*Separación entre los botones de selección de paleta*/
+  .selector-paletas {
+    gap: 10px;
+  }
+
+  /*Ajuste de los botones de paleta al ancho disponible*/
+  .boton-paleta {
+    flex: 1;
+    padding: 9px 10px;
+  }
+
+  /*Ubicación del reproductor en la parte inferior derecha*/
+  .seccion-controles {
+    grid-area: controles;
+    gap: 10px;
+  }
+
+  /*Reducción de la altura del botón de selección de audio*/
+  .boton-seleccion-audio {
+    min-height: 44px;
+  }
+
+  /*Reducción de la altura de los botones del reproductor*/
+  .boton-reproductor {
+    min-height: 38px;
+  }
+
+  /*Distribución del pie de la aplicación a lo ancho de ambas columnas*/
+  .pie-app {
+    grid-area: pie;
+    margin-top: 0;
+    padding-top: 10px;
+  }
+}
+
+/*Ajustes extra para pantallas horizontales con poca altura*/
+@media (orientation: landscape) and (max-height: 500px) {
+
+  .contenedor-app {
+    padding: 10px 18px;
+    gap: 10px 18px;
+  }
+
+  .seccion-visualizacion {
+    min-height: 300px;
+    padding: 12px;
+  }
+
+  .nombre-marca {
+    font-size: 21px;
+  }
+
+  .seccion-controles {
+    gap: 8px;
+  }
+
+  .boton-seleccion-audio {
+    min-height: 38px;
+  }
+
+  .boton-modo {
+    padding: 8px 5px;
+  }
+
+  .boton-paleta {
+    padding: 7px 8px;
+  }
+
+  .pie-app {
+    padding-top: 7px;
+  }
+}
